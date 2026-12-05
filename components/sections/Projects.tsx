@@ -16,22 +16,24 @@ function byOrg(items: NumberedProject[]) {
 function Org({ org, meta }: { org: string | null; meta?: string }) {
   const logo = org ? site.logos[org] : undefined;
   return (
-    <div className="mb-4 md:sticky md:top-24 md:mb-0 md:self-start">
-      {logo ? (
-        <Image
-          src={logo}
-          alt=""
-          width={96}
-          height={96}
-          className={org === "Koine Adaptive" ? "mb-2 h-5 w-auto dark:invert" : "mb-2 h-5 w-auto"}
-          unoptimized
-        />
-      ) : null}
-      <p className="text-[13px] font-semibold leading-snug text-ink">
-        {org ? org.replace(/ Corporation$/, "") : "Independent"}
-      </p>
+    <div className="mb-3 md:sticky md:top-24 md:mb-0 md:self-start">
+      <div className="flex items-center gap-2 md:block">
+        {logo ? (
+          <Image
+            src={logo}
+            alt=""
+            width={96}
+            height={96}
+            className={org === "Koine Adaptive" ? "h-5 w-auto md:mb-2 dark:invert" : "h-5 w-auto md:mb-2"}
+            unoptimized
+          />
+        ) : null}
+        <p className="text-[13px] font-semibold leading-snug text-ink">
+          {org ? org.replace(/ Corporation$/, "") : "Independent"}
+        </p>
+      </div>
       {meta ? (
-        <p className="mt-1 text-[12px] leading-relaxed text-dim">
+        <p className="mt-1 text-[12px] leading-snug text-dim md:leading-relaxed">
           {meta.split(" · ").map((part, i) => (
             <span key={i} className="block">
               {part}
@@ -61,7 +63,7 @@ export function Projects() {
               {byOrg(projects.filter((project) => project.group === group.title)).map((org) => (
                 <div
                   key={org.org ?? "none"}
-                  className="grid border-b border-line py-6 last:border-b-0 md:grid-cols-[9.5rem_1fr] md:gap-x-10"
+                  className="grid border-b border-line py-5 last:border-b-0 md:py-6 md:grid-cols-[9.5rem_1fr] md:gap-x-10"
                 >
                   <Org org={org.org} meta={intern ? org.items[0]?.meta : undefined} />
                   <div className="divide-y divide-line">
