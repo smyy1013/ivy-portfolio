@@ -66,7 +66,7 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
         aria-current={isActive(item.id) ? "true" : undefined}
         className={cn(
           "group flex gap-3 py-1.5 text-[13.5px] leading-snug transition-colors",
-          isActive(item.id) ? "font-semibold text-ink" : "text-muted hover:text-ink",
+          isActive(item.id) ? "font-medium text-ink" : "text-muted hover:text-ink",
         )}
       >
         {item.number ? (
@@ -114,7 +114,7 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
 
   const brand = (
     <Link href={home ? "#top" : "/"} className="block">
-      <span className="block text-[1.05rem] font-black uppercase leading-tight tracking-[-0.01em] text-ink">{name}</span>
+      <span className="block text-[1.05rem] font-semibold leading-tight tracking-[-0.015em] text-ink">{name}</span>
       <span className="type-label mt-1.5 block whitespace-nowrap text-[10px] text-accent">{role}</span>
     </Link>
   );

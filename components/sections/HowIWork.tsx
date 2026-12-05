@@ -26,7 +26,7 @@ export function HowIWork() {
                 paragraph.quote ? (
                   <p
                     key={paragraph.text}
-                    className="mb-4 border-l-2 border-accent pl-4 text-lg font-semibold text-ink"
+                    className="mb-4 border-l-2 border-accent pl-4 text-lg font-medium text-ink"
                   >
                     <RichText text={paragraph.text} />
                   </p>

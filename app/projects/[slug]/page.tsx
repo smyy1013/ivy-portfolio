@@ -67,7 +67,7 @@ async function ProjectContent({
         <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
           {projectLabel(project)}
         </p>
-        <h1 className="mt-4 font-sans text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] font-black uppercase leading-[1.05] tracking-[-0.01em] text-ink">{project.title}</h1>
+        <h1 className="type-title mt-4 text-ink">{project.title}</h1>
         <p className="mt-4 text-sm text-dim">{project.meta}</p>
         <p className="mt-8 max-w-[64ch] text-lg leading-relaxed text-ink">
           <RichText text={project.result} />
@@ -104,7 +104,7 @@ async function ProjectContent({
         {previous ? (
           <Link href={projectHref(previous)} className="group">
             <div className="text-sm text-dim">&larr; Previous</div>
-            <div className="mt-1 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+            <div className="mt-1 text-lg font-medium text-ink transition-colors group-hover:text-accent">
               {previous.title}
             </div>
           </Link>
@@ -114,7 +114,7 @@ async function ProjectContent({
         {next ? (
           <Link href={projectHref(next)} className="group sm:text-right">
             <div className="text-sm text-dim">Next &rarr;</div>
-            <div className="mt-1 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+            <div className="mt-1 text-lg font-medium text-ink transition-colors group-hover:text-accent">
               {next.title}
             </div>
           </Link>

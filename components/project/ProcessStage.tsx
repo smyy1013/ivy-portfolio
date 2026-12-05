@@ -39,7 +39,7 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
     <li className="grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
       <h3
         className={cn(
-          "text-sm font-semibold uppercase tracking-[0.06em]",
+          "pt-1 font-mono text-[12px] font-medium uppercase tracking-[0.1em]",
           reasoning ? "text-accent" : "text-dim",
         )}
       >

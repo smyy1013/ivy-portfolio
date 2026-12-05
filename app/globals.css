@@ -33,7 +33,7 @@
 :root {
   /* Light theme: the same signal cyan, deepened so it reads on white. */
   --bg: #ffffff; /* page */
-  --panel: #f5f7f8; /* sidebar, image backgrounds */
+  --panel: #f5f7f8; /* image backgrounds, hover fills */
   --ink: #050505; /* headings, strong text */
   --muted: #4d4d4d; /* reading text */
   --dim: #7a7a7a; /* labels, meta lines */
@@ -62,7 +62,6 @@
   --spacing-gutter: 1.25rem;
   --spacing-gutter-lg: 3rem;
   --spacing-section: 6rem;
-  --spacing-sidebar: 16.5rem;
   --container-frame: 62.5rem;
   --container-content: 68rem;
 
@@ -80,54 +79,52 @@
 
 /* ==========================================================================
    TYPE SCALE
-   Heavy sans carries names and titles; mono carries small technical labels.
+   Semibold sans carries names and titles; mono carries small technical labels.
    ========================================================================== */
 
-/* Section titles: "HOW I WORK" */
+/* Section titles: "How I Work" */
 @utility type-display {
   font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 /* Hero name */
 @utility type-hero {
   font-family: var(--font-sans);
-  font-size: clamp(3rem, 1.6rem + 6vw, 6.5rem);
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-size: clamp(2.6rem, 1.7rem + 3.6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 /* Project page title, contact headline */
 @utility type-title {
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 /* Story titles */
 @utility type-heading {
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
-  font-weight: 700;
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 /* Project titles on the home page */
 @utility type-card {
   font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 @utility type-body {
@@ -208,14 +205,9 @@
     display: none;
   }
 
-  /* Sections land below the mobile top bar when jumped to. */
+  /* Sections land below the sticky top bar when jumped to. */
   [id] {
     scroll-margin-top: 4.5rem;
-  }
-  @media (min-width: 64rem) {
-    [id] {
-      scroll-margin-top: 2rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

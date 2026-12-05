@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Sidebar } from "@/components/layout/Sidebar";
+import { TopNav } from "@/components/layout/TopNav";
 import { site } from "@/content/site";
-import { getCopy, getProjects } from "@/lib/copy";
+import { getCopy } from "@/lib/copy";
 import "./globals.css";
 
 // Brand font. One variable file covers every weight, in Latin and Korean.
@@ -38,29 +38,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-  ],
+  themeColor: "#ffffff",
 };
 
-// Runs before the page paints. Dark (the original brand look) is the default;
-// a visitor who switches to light keeps light on later visits.
-const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
+// Runs before the page paints. Light is the default; a visitor who switches
+// to dark keeps dark on later visits.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const { how } = getCopy();
-  const projects = getProjects();
-  const groups = Array.from(new Set(projects.map((project) => project.group))).map((group) => ({
-    title: group,
-    items: projects
-      .filter((project) => project.group === group)
-      .map((project) => ({
-        id: project.id,
-        label: project.title,
-        number: String(project.number).padStart(2, "0"),
-      })),
-  }));
 
   return (
     <html
@@ -72,19 +58,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-svh">
-        <Sidebar
+        <TopNav
           name={site.name}
           role="Mech E · EE Minor @ UIUC"
-          groups={groups}
-          extra={[
+          sections={[
+            { id: "work", label: "Projects" },
             { id: "how", label: how.title },
             { id: "contact", label: "Contact" },
           ]}
-          email={site.email}
-          linkedin={site.linkedin}
           resume={site.resumeHref}
         />
-        <div className="lg:pl-sidebar">{children}</div>
+        {children}
       </body>
     </html>
   );

@@ -1,6 +1,12 @@
 import { RichText } from "@/components/ui";
 import { getCopy, getProjects } from "@/lib/copy";
 
+/** "IVY SOMIN YOON" reads as "Ivy Somin Yoon"; mixed-case headlines are kept as written. */
+function titleCase(text: string) {
+  if (text !== text.toUpperCase()) return text;
+  return text.toLowerCase().replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
+}
+
 export function Hero() {
   const { hero } = getCopy();
   const count = getProjects().length;
@@ -8,15 +14,15 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="flex min-h-[calc(100svh-4rem)] flex-col justify-center px-gutter py-20 sm:px-gutter-lg lg:min-h-svh"
+      className="flex min-h-[calc(100svh-4rem)] flex-col justify-center px-gutter py-20 sm:px-gutter-lg"
     >
       <div className="mx-auto w-full max-w-content">
         {hero.role ? (
           <p className="type-label text-accent">{hero.role.split(" | ").join(" · ")}</p>
         ) : null}
-        <h1 className="type-hero mt-6 text-ink">{hero.headline}</h1>
+        <h1 className="type-hero mt-5 text-ink">{titleCase(hero.headline)}</h1>
         {hero.tagline ? (
-          <p className="mt-8 text-xl font-semibold text-ink sm:text-2xl">{hero.tagline}</p>
+          <p className="mt-7 text-lg font-medium text-ink sm:text-xl">{hero.tagline}</p>
         ) : null}
         {hero.subtitle ? (
           <p className="mt-5 max-w-[62ch] text-[15.5px] leading-[1.8] text-muted">

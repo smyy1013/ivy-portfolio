@@ -2,7 +2,7 @@
 
 /**
  * Switches between light and dark. The choice is saved in the browser; with no
- * saved choice the site follows the system setting (see app/layout.tsx).
+ * saved choice the site opens in light mode (see app/layout.tsx).
  * Both icons are rendered and CSS shows the right one, so the server and the
  * browser always agree on the markup.
  */

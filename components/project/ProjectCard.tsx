@@ -21,7 +21,7 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
   return (
     <article
       id={project.id}
-      className="grid gap-10 border-t border-line py-16 first:border-t-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-14 xl:py-20"
+      className="grid gap-10 border-t border-line py-16 first:border-t-0 [h2+&]:border-t-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-14 xl:py-20"
     >
       <div className="min-w-0">
         <p className="type-label flex items-center gap-3 text-dim">
