@@ -43,7 +43,7 @@ export function Projects() {
               ).map((company) => (
                 <div key={company.org ?? "all"}>
                   {company.org ? <Company org={company.org} /> : null}
-                  <div className="grid gap-x-10 gap-y-7 md:grid-cols-2">
+                  <div className="grid gap-x-6 gap-y-4 md:grid-cols-2">
                     {company.items.map((project) => (
                       <ProjectCard key={project.id} project={project} showOrg={!company.org} />
                     ))}
