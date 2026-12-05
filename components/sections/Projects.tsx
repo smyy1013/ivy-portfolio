@@ -3,9 +3,8 @@ import { ProjectCard } from "@/components/project/ProjectCard";
 import { site } from "@/content/site";
 import { getCopy, getProjects, type NumberedProject } from "@/lib/copy";
 
-/** Splits the internship list by company; other groups stay as one list. */
-function companies(items: NumberedProject[], group: string) {
-  if (!/intern|startup/i.test(group)) return [{ org: null as string | null, items }];
+/** Splits a group's projects by company or team, keeping page order. */
+function byOrg(items: NumberedProject[]) {
   const names = Array.from(new Set(items.map((item) => item.org ?? "")));
   return names.map((org) => ({
     org: org || null,
@@ -13,15 +12,18 @@ function companies(items: NumberedProject[], group: string) {
   }));
 }
 
-/** Company name with its logo, above that company's internship projects. */
-function Company({ org }: { org: string }) {
-  const logo = site.logos[org];
+/** Left column: the company or team, its logo, and for internships the shared role and dates. */
+function Org({ org, meta }: { org: string | null; meta?: string }) {
+  const logo = org ? site.logos[org] : undefined;
   return (
-    <div className="mb-1 flex items-center gap-2.5">
+    <div className="mb-4 md:sticky md:top-24 md:mb-0 md:self-start">
       {logo ? (
-        <Image src={logo} alt="" width={96} height={96} className="h-6 w-auto" unoptimized />
+        <Image src={logo} alt="" width={96} height={96} className="mb-3 h-7 w-auto" unoptimized />
       ) : null}
-      <span className="text-[15px] font-semibold tracking-tight text-ink">{org.replace(/ Corporation$/, "")}</span>
+      <p className="font-serif text-[1.15rem] leading-snug text-ink">
+        {org ? org.replace(/ Corporation$/, "") : "Independent"}
+      </p>
+      {meta ? <p className="mt-1 text-[12px] leading-relaxed text-dim">{meta}</p> : null}
     </div>
   );
 }
@@ -32,27 +34,33 @@ export function Projects() {
 
   return (
     <section id="work" aria-label={work.title} className="px-gutter pb-20 sm:px-gutter-lg">
-      <div className="mx-auto max-w-content space-y-10 border-t border-line pt-10">
-        {work.groups.map((group) => (
-          <div key={group.title}>
-            <h2 className="mb-5 font-serif text-[1.6rem] font-bold leading-tight text-ink">{group.title}</h2>
-            <div className="space-y-6">
-              {companies(
-                projects.filter((project) => project.group === group.title),
-                group.title,
-              ).map((company) => (
-                <div key={company.org ?? "all"}>
-                  {company.org ? <Company org={company.org} /> : null}
-                  <div className="grid gap-x-10 md:grid-cols-2">
-                    {company.items.map((project) => (
-                      <ProjectCard key={project.id} project={project} showOrg={!company.org} />
+      <div className="mx-auto max-w-content space-y-12 pt-10">
+        {work.groups.map((group) => {
+          const intern = /intern/i.test(group.title);
+          return (
+            <div key={group.title}>
+              <h2 className="type-label mb-3 flex items-center gap-3 text-dim">
+                <span className="text-accent">{group.title}</span>
+                <span className="h-px flex-1 bg-line" />
+              </h2>
+              {byOrg(projects.filter((project) => project.group === group.title)).map((org) => (
+                <div
+                  key={org.org ?? "none"}
+                  className="grid border-b border-line py-6 last:border-b-0 md:grid-cols-[13rem_1fr] md:gap-x-10"
+                >
+                  <Org org={org.org} meta={intern ? org.items[0]?.meta : undefined} />
+                  <div className="divide-y divide-line">
+                    {org.items.map((project) => (
+                      <div key={project.id} className="py-4 first:pt-0 last:pb-0">
+                        <ProjectCard project={project} showOrg={false} showMeta={!intern} />
+                      </div>
                     ))}
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

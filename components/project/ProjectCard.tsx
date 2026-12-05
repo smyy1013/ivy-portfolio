@@ -14,10 +14,13 @@ const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").rep
 export function ProjectCard({
   project,
   showOrg = true,
+  showMeta = true,
 }: {
   project: NumberedProject;
   /** Off under a company heading, where the company is already named. */
   showOrg?: boolean;
+  /** Off for internships, where the company column already gives the role and dates. */
+  showMeta?: boolean;
 }) {
   const cover = project.cover ? resolveImage(project.cover.src) : null;
 
@@ -25,7 +28,7 @@ export function ProjectCard({
     <article id={project.id} className="min-w-0">
       <Link
         href={projectHref(project)}
-        className="group flex h-full gap-4 border-t border-line py-5"
+        className="group flex h-full gap-4"
       >
         <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden bg-panel sm:w-32">
           {cover ? (
@@ -47,7 +50,7 @@ export function ProjectCard({
           <h3 className="mt-1.5 font-serif text-[1.2rem] font-bold leading-snug text-ink transition-colors group-hover:text-accent">
             {project.title}
           </h3>
-          <p className="mt-0.5 text-[12px] text-dim">{project.meta}</p>
+          {showMeta ? <p className="mt-0.5 text-[12px] text-dim">{project.meta}</p> : null}
           <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-muted">
             {plain(project.result)}
           </p>
