@@ -18,9 +18,9 @@ function Org({ org, meta }: { org: string | null; meta?: string }) {
   return (
     <div className="mb-4 md:sticky md:top-24 md:mb-0 md:self-start">
       {logo ? (
-        <Image src={logo} alt="" width={96} height={96} className="mb-3 h-7 w-auto" unoptimized />
+        <Image src={logo} alt="" width={96} height={96} className="mb-2 h-5 w-auto" unoptimized />
       ) : null}
-      <p className="font-serif text-[1.15rem] leading-snug text-ink">
+      <p className="text-[13px] font-semibold leading-snug text-ink">
         {org ? org.replace(/ Corporation$/, "") : "Independent"}
       </p>
       {meta ? (
@@ -54,7 +54,7 @@ export function Projects() {
               {byOrg(projects.filter((project) => project.group === group.title)).map((org) => (
                 <div
                   key={org.org ?? "none"}
-                  className="grid border-b border-line py-6 last:border-b-0 md:grid-cols-[13rem_1fr] md:gap-x-10"
+                  className="grid border-b border-line py-6 last:border-b-0 md:grid-cols-[9.5rem_1fr] md:gap-x-10"
                 >
                   <Org org={org.org} meta={intern ? org.items[0]?.meta : undefined} />
                   <div className="divide-y divide-line">
