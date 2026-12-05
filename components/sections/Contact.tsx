@@ -28,15 +28,15 @@ export function Contact() {
           <div className="self-end border-b border-line">
             <a href={`mailto:${site.email}`} className={row}>
               <span className="type-label text-dim">Email</span>
-              <span className="text-ink group-hover:underline">{site.email}</span>
+              <span className="text-ink transition-colors group-hover:text-accent">{site.email}</span>
             </a>
             <a href={site.linkedin} target="_blank" rel="noreferrer" className={row}>
               <span className="type-label text-dim">LinkedIn</span>
-              <span className="text-ink group-hover:underline">{linkedinLabel}</span>
+              <span className="text-ink transition-colors group-hover:text-accent">{linkedinLabel}</span>
             </a>
             <a href={site.resumeHref} target="_blank" rel="noreferrer" className={row}>
               <span className="type-label text-dim">Resume</span>
-              <span className="text-ink group-hover:underline">PDF &darr;</span>
+              <span className="text-ink transition-colors group-hover:text-accent">PDF &darr;</span>
             </a>
           </div>
         </div>

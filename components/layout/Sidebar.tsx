@@ -65,8 +65,10 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
         onClick={() => setOpen(false)}
         aria-current={isActive(item.id) ? "true" : undefined}
         className={cn(
-          "block py-1.5 text-[13.5px] leading-snug transition-colors",
-          isActive(item.id) ? "font-semibold text-ink" : "text-muted hover:text-ink",
+          "-ml-3 block border-l-2 py-1.5 pl-[10px] text-[13.5px] leading-snug transition-colors",
+          isActive(item.id)
+            ? "border-accent font-semibold text-accent"
+            : "border-transparent text-muted hover:text-ink",
         )}
       >
         {item.label}
@@ -89,7 +91,7 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
   );
 
   const footerLinks = (
-    <div className="type-label flex gap-5 text-ink">
+    <div className="type-label flex gap-5 text-ink [&_a:hover]:text-accent">
       <a href={`mailto:${email}`} className="underline-offset-4 hover:underline">
         Email
       </a>

@@ -1,7 +1,7 @@
 import { RichText } from "@/components/ui";
 import { getCopy } from "@/lib/copy";
 
-/** "SOMIN IVY YOON" reads as "Somin Ivy Yoon"; mixed-case headlines are kept as written. */
+/** "IVY SOMIN YOON" reads as "Ivy Somin Yoon"; mixed-case headlines are kept as written. */
 function titleCase(text: string) {
   if (text !== text.toUpperCase()) return text;
   return text.toLowerCase().replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
@@ -17,7 +17,7 @@ export function Hero() {
     >
       <h1 className="type-hero text-ink">{titleCase(hero.headline)}</h1>
       {hero.role ? (
-        <p className="type-label mt-5 text-dim">
+        <p className="type-label mt-5 text-accent">
           {hero.role.split(" | ").join(" · ")}
         </p>
       ) : null}
@@ -32,7 +32,7 @@ export function Hero() {
 
       <a
         href="#work"
-        className="type-label mt-16 flex flex-col items-center gap-2 text-dim transition-colors hover:text-ink"
+        className="type-label mt-16 flex flex-col items-center gap-2 text-dim transition-colors hover:text-accent"
       >
         Scroll to see projects
         <svg width="12" height="16" viewBox="0 0 12 16" fill="none" aria-hidden className="animate-bounce">

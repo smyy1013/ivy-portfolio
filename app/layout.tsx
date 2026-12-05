@@ -40,13 +40,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111112" },
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
   ],
 };
 
-// Runs before the page paints, so a saved or system dark preference never
-// flashes white first.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+// Runs before the page paints. Dark (the original brand look) is the default;
+// a visitor who switches to light keeps light on later visits.
+const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const { how } = getCopy();

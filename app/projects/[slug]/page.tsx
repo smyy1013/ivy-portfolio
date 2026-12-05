@@ -55,31 +55,27 @@ async function ProjectContent({
   );
 
   return (
-    <main className="mx-auto max-w-content px-gutter pb-24 pt-10 sm:px-gutter-lg lg:pt-16">
+    <main className="mx-auto max-w-[1180px] px-gutter pb-24 pt-10 sm:px-gutter-lg lg:pt-16">
       <Link
         href={`/#${project.id}`}
-        className="inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-ink"
+        className="inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-accent"
       >
         <span aria-hidden>&larr;</span> All projects
       </Link>
 
       <header className="mt-10 pb-12">
-        <p className="type-label text-dim">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
           {projectLabel(project)}
         </p>
-        <h1 className="type-title mt-4 text-ink">{project.title}</h1>
+        <h1 className="mt-4 font-sans text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] font-black uppercase leading-[1.05] tracking-[-0.01em] text-ink">{project.title}</h1>
         <p className="mt-4 text-sm text-dim">{project.meta}</p>
-        <p className="mt-8 max-w-[64ch] text-lg leading-[1.75] text-muted">
+        <p className="mt-8 max-w-[64ch] text-lg leading-relaxed text-ink">
           <RichText text={project.result} />
         </p>
         {project.tools.length > 0 ? (
-          <ul className="mt-6 flex max-w-[80ch] flex-wrap gap-1.5">
-            {project.tools.map((tool) => (
-              <li key={tool} className="rounded-full border border-line px-2.5 py-0.5 text-[12px] text-muted">
-                {tool}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 max-w-[80ch] text-sm leading-relaxed text-dim">
+            {project.tools.join(" · ")}
+          </p>
         ) : null}
 
         {showCover && project.cover ? (
@@ -108,7 +104,7 @@ async function ProjectContent({
         {previous ? (
           <Link href={projectHref(previous)} className="group">
             <div className="text-sm text-dim">&larr; Previous</div>
-            <div className="mt-1 font-serif text-xl text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">
+            <div className="mt-1 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {previous.title}
             </div>
           </Link>
@@ -118,7 +114,7 @@ async function ProjectContent({
         {next ? (
           <Link href={projectHref(next)} className="group sm:text-right">
             <div className="text-sm text-dim">Next &rarr;</div>
-            <div className="mt-1 font-serif text-xl text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">
+            <div className="mt-1 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {next.title}
             </div>
           </Link>

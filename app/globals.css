@@ -31,27 +31,29 @@
 }
 
 :root {
+  /* Light theme: the same signal cyan, deepened so it reads on white. */
   --bg: #ffffff; /* page */
-  --panel: #f7f7f5; /* sidebar, image backgrounds */
-  --ink: #161616; /* headings, strong text */
-  --muted: #4a4a4a; /* reading text */
-  --dim: #8a8a8a; /* labels, meta lines */
-  --accent: #2f5fd0; /* links and the one highlight */
-  --warning: #d9480f; /* unfinished copy */
-  --line: rgb(0 0 0 / 0.09); /* hairlines */
+  --panel: #f5f7f8; /* sidebar, image backgrounds */
+  --ink: #050505; /* headings, strong text */
+  --muted: #4d4d4d; /* reading text */
+  --dim: #7a7a7a; /* labels, meta lines */
+  --accent: #008b96; /* signal cyan, darkened for contrast on white */
+  --warning: #e03600; /* unfinished copy */
+  --line: rgb(0 0 0 / 0.08); /* hairlines */
   --grid: rgb(0 0 0 / 0.03);
   color-scheme: light;
 }
 
 :root.dark {
-  --bg: #111112;
-  --panel: #18181a;
-  --ink: #ededed;
-  --muted: #b3b3b3;
-  --dim: #7c7c7c;
-  --accent: #8fb0ff;
-  --warning: #ff8a4c;
-  --line: rgb(255 255 255 / 0.09);
+  /* Dark theme: the original site's brand colors. */
+  --bg: #050505;
+  --panel: #0d0d0f;
+  --ink: #ffffff;
+  --muted: #8f8f8f;
+  --dim: #707070;
+  --accent: #00f5ff; /* signal cyan */
+  --warning: #ff3e00;
+  --line: rgb(255 255 255 / 0.07);
   --grid: rgb(255 255 255 / 0.03);
   color-scheme: dark;
 }

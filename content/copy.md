@@ -1,6 +1,6 @@
 # Hero
 
-**Headline:** SOMIN IVY YOON
+**Headline:** IVY SOMIN YOON
 
 **Tagline:** Metal that moves. Signals that steer.
 

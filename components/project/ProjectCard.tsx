@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
       className="grid gap-10 border-t border-line py-16 first:border-t-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-14 xl:py-20"
     >
       <div className="min-w-0">
-        <p className="type-label text-dim">{projectLabel(project)}</p>
+        <p className="type-label text-accent">{projectLabel(project)}</p>
         <h3 className="type-card mt-3 text-ink">{project.title}</h3>
         <p className="type-meta mt-2 text-dim">{project.meta}</p>
 
@@ -47,9 +47,9 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
 
         <Link
           href={projectHref(project)}
-          className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink"
+          className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
         >
-          <span className="underline decoration-line decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-ink">
+          <span className="underline decoration-accent/50 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
             Read the full process
           </span>
           <span aria-hidden className="transition-transform group-hover:translate-x-0.5">

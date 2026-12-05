@@ -36,10 +36,10 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
   for (let at = 0; at < images.length; at += 2) rows.push(images.slice(at, at + 2));
 
   return (
-    <li className="grid gap-x-12 gap-y-3 border-t border-line py-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
+    <li className="grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
       <h3
         className={cn(
-          "type-label pt-1",
+          "text-sm font-semibold uppercase tracking-[0.06em]",
           reasoning ? "text-accent" : "text-dim",
         )}
       >

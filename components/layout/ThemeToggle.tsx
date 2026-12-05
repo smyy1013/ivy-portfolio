@@ -22,7 +22,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Switch between light and dark mode"
       title="Light / dark"
-      className="grid size-9 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-line hover:text-ink"
+      className="grid size-9 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-line hover:text-accent"
     >
       {/* Moon, shown in light mode */}
       <svg className="dark:hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden>
