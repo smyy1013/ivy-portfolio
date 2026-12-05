@@ -261,13 +261,15 @@ export function projectLabel(project: { group: string; org: string | null }) {
   const g = project.group.toLowerCase();
   const kind = g.includes("intern")
     ? "Internship"
-    : g.includes("research")
+    : g.includes("startup")
+      ? "Startup"
+      : g.includes("research")
       ? "Research"
       : g.includes("team")
         ? "Student Team"
         : project.group;
   // Internships are already grouped under one heading, so their cards name the company only.
-  if (kind === "Internship" && project.org) return project.org;
+  if ((kind === "Internship" || kind === "Startup") && project.org) return project.org;
   return project.org ? `${kind} · ${project.org}` : kind;
 }
 

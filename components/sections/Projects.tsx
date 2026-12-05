@@ -5,7 +5,7 @@ import { getCopy, getProjects, type NumberedProject } from "@/lib/copy";
 
 /** Splits the internship list by company; other groups stay as one list. */
 function companies(items: NumberedProject[], group: string) {
-  if (!/intern/i.test(group)) return [{ org: null as string | null, items }];
+  if (!/intern|startup/i.test(group)) return [{ org: null as string | null, items }];
   const names = Array.from(new Set(items.map((item) => item.org ?? "")));
   return names.map((org) => ({
     org: org || null,

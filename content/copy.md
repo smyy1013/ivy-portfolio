@@ -149,7 +149,7 @@ Manufacturing Intern · Seoul, May 2025 – Aug 2025
    ![The operating table's lift column and actuator, with the base open](images/yuil-4-table.jpg)
 5. **Takeaway.** Cost mattered more than I expected. A better technology was not chosen just because it was better, so each time the real question was how to solve the problem more cheaply, more quickly, and more cleverly.
 
-## Research & Startup
+## Startup
 
 ### Front Suspension Leading Link
 Suspension Design · In progress
