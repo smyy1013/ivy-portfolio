@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { site } from "@/content/site";
 
 /**
  * Reads content/copy.md and turns it into typed data for the page.
@@ -286,6 +287,13 @@ function load() {
   const { mtimeMs } = fs.statSync(FILE);
   if (!cache || cache.mtimeMs !== mtimeMs) {
     const copy = parse(fs.readFileSync(FILE, "utf-8"));
+    // Projects listed in site.hiddenProjects stay in copy.md but are left off the site.
+    copy.work.groups = copy.work.groups
+      .map((group) => ({
+        ...group,
+        projects: group.projects.filter((project) => !site.hiddenProjects.includes(project.id)),
+      }))
+      .filter((group) => group.projects.length > 0);
     const projects = copy.work.groups
       .flatMap((group) => group.projects.map((project) => ({ ...project, group: group.title })))
       .map((project, index) => ({ ...project, number: index + 1 }));

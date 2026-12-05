@@ -85,8 +85,8 @@ async function ProjectContent({
             ratio="16 / 10"
             priority
             original
-            sizes="(min-width: 768px) 600px, 100vw"
-            className="mt-12 max-w-[600px]"
+            sizes="(min-width: 768px) 420px, 100vw"
+            className="mt-10 max-w-[420px]"
           />
         ) : null}
       </header>

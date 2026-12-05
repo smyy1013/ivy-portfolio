@@ -36,7 +36,7 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
   for (let at = 0; at < images.length; at += 2) rows.push(images.slice(at, at + 2));
 
   return (
-    <li className="grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
+    <li className="grid gap-x-12 gap-y-4 border-t border-line py-7 lg:grid-cols-[9rem_minmax(0,1fr)]">
       <h3
         className={cn(
           "pt-1 font-mono text-[12px] font-medium uppercase tracking-[0.1em]",
@@ -46,7 +46,13 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
         {stage.label}
       </h3>
 
-      <div className="min-w-0">
+      {/* Text and photos sit side by side on wide screens, so each stage stays short. */}
+      <div
+        className={cn(
+          "min-w-0",
+          images.length > 0 && "xl:grid xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start xl:gap-10",
+        )}
+      >
         <p
           className={cn(
             "max-w-[68ch] text-base leading-[1.75]",
@@ -59,15 +65,15 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
         {images.length > 0 ? (
           <div
             className={cn(
-              "mt-6 grid content-start gap-3",
+              "mt-4 grid content-start gap-2 xl:mt-1",
               // One photo stays modest; diagrams and groups get more room.
               only && only.url && !isDiagram(only)
                 ? (only.ratio ?? 4 / 3) < 1
-                  ? "max-w-[13rem]"
-                  : "max-w-[20rem]"
+                  ? "max-w-[10rem]"
+                  : "max-w-[15rem]"
                 : panoramic || chart
-                  ? "max-w-[520px]"
-                  : "max-w-[520px]",
+                  ? "max-w-[420px] xl:max-w-none"
+                  : "max-w-[380px] xl:max-w-none",
               only && only.ratio === null && "sm:grid-cols-2",
             )}
           >
@@ -75,11 +81,11 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
               <div
                 key={row[0].src}
                 className={cn(
-                  only ? "contents" : "flex gap-3",
+                  only ? "contents" : "flex gap-2",
                   !only &&
                     row.length === 1 &&
                     shape(row[0].ratio) < 1.9 &&
-                    "w-[calc(50%-0.375rem)]",
+                    "w-[calc(50%-0.25rem)]",
                 )}
               >
                 {row.map((image) => {
@@ -88,7 +94,7 @@ export async function ProcessStage({ stage }: { stage: Stage }) {
                       src={image.src}
                       alt={image.alt}
                       ratio={String(shape(image.ratio))}
-                      sizes="(min-width: 1024px) 520px, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 640px) 420px, 100vw"
                     />
                   );
                   const share = { flex: `${shape(image.ratio)} 1 0%` };

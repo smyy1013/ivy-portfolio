@@ -24,6 +24,18 @@ export const site = {
   showEmptySlots: false,
 
   /**
+   * Projects to leave off the site for now, by the address of their page.
+   * Their write-ups stay in copy.md; remove an entry to bring one back.
+   */
+  hiddenProjects: ["hand-crank-hybrid-drivetrain-rainier-v1"] as string[],
+
+  /** Company logos shown beside internship company names, keyed by the Org in copy.md. */
+  logos: {
+    Littelfuse: "/images/logo-littelfuse.png",
+    "Yuil Trading Corporation": "/images/logo-yuil.png",
+  } as Record<string, string>,
+
+  /**
    * The engineering process used to tell each project. Stage labels come from
    * copy.md; these settings add the question each stage answers.
    */

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { TopNav } from "@/components/layout/TopNav";
 import { site } from "@/content/site";
-import { getCopy } from "@/lib/copy";
 import "./globals.css";
 
 // Brand font. One variable file covers every weight, in Latin and Korean.
@@ -46,8 +45,6 @@ export const viewport: Viewport = {
 const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const { how } = getCopy();
-
   return (
     <html
       lang="en"
@@ -63,7 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           role="Mech E · EE Minor @ UIUC"
           sections={[
             { id: "work", label: "Projects" },
-            { id: "how", label: how.title },
             { id: "contact", label: "Contact" },
           ]}
           resume={site.resumeHref}

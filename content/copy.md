@@ -6,7 +6,7 @@
 
 **Role:** Mechanical engineering junior | Electrical engineering minor · UIUC
 
-**Subtitle:** My focus is on the intersection of mechanical and electrical systems, especially control systems, sensors, and automation. At my startup, Koine Adaptive, I am designing a ==front suspension leading link== for a foldable adaptive E-trike prototype. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and design a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
+**Subtitle:** I work where mechanical and electrical systems meet, especially in controls, sensors, and automation. At my startup, Koine Adaptive, I'm designing a ==front suspension leading link== for a foldable adaptive E-trike prototype. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and am designing a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
 
 **Primary button:** See What I've Built
 
@@ -45,7 +45,7 @@ Director of Special Projects
 
 # What I Build
 
-> Layout: each project is told as an engineering process. A stage is a numbered line, "1. **Label.** text", followed by zero or more pictures. Stages labelled Thinking, Tradeoff, or Takeaway are highlighted as the reasoning behind the work.
+> Layout: each project is told as an engineering process. A stage is a numbered line, "1. **Label.** text", followed by zero or more pictures. Stages labeled Thinking, Tradeoff, or Takeaway are highlighted as the reasoning behind the work.
 
 ## Internships
 
@@ -82,7 +82,7 @@ Engineering Intern · May 2026 – Aug 2026
 
 ![Engineering samples on the printed fixture under the laser head](images/label-cover.jpg)
 
-**Result:** Designed a 3D printed laser fixture for several fuse families, checked in FEA, and an Excel VBA tool that labels 100 engineering samples unattended.
+**Result:** Designed a 3D printed laser fixture for several fuse families, checked in FEA, and wrote an Excel VBA tool that labels 100 engineering samples unattended.
 
 **Tools:** Excel VBA, Autodesk Inventor, Trotec Ruby
 
@@ -294,7 +294,7 @@ As a freshman with no CAD, welding, or soldering experience, I led a team of ten
 
 I still remember the rush when the mask spoke its first translation on that borrowed board.
 
-> There is nothing impossible as a team.
+> Together, nothing is impossible.
 
 ### Now I Try to Give Others That Moment
 
@@ -312,7 +312,7 @@ Trade shows, events, and the conversations that shaped how I think about enginee
 
 **Headline:** Have a mechanism that needs a sensor and a control loop?
 
-I'm looking for an internship or co-op for Summer or Fall 2027 in controls, embedded systems, mechatronics, or quality engineering. If something here connects to what your team is working on, I'd like to hear about it.
+I'm looking for an internship or co-op for summer or fall 2027 in controls, embedded systems, mechatronics, or quality engineering. If something here connects to what your team is working on, I'd like to hear about it.
 
 **Primary button:** Explore My Projects
 
