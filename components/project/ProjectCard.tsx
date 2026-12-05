@@ -51,7 +51,7 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
 
         <Link
           href={projectHref(project)}
-          className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+          className="group mt-8 inline-flex items-center gap-2 font-serif text-base font-bold text-ink transition-colors hover:text-accent"
         >
           <span className="underline decoration-accent/50 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
             Read the full process

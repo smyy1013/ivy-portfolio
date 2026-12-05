@@ -104,7 +104,7 @@ async function ProjectContent({
         {previous ? (
           <Link href={projectHref(previous)} className="group">
             <div className="text-sm text-dim">&larr; Previous</div>
-            <div className="mt-1 text-lg font-medium text-ink transition-colors group-hover:text-accent">
+            <div className="mt-1 font-serif text-xl text-ink transition-colors group-hover:text-accent">
               {previous.title}
             </div>
           </Link>
@@ -114,7 +114,7 @@ async function ProjectContent({
         {next ? (
           <Link href={projectHref(next)} className="group sm:text-right">
             <div className="text-sm text-dim">Next &rarr;</div>
-            <div className="mt-1 text-lg font-medium text-ink transition-colors group-hover:text-accent">
+            <div className="mt-1 font-serif text-xl text-ink transition-colors group-hover:text-accent">
               {next.title}
             </div>
           </Link>

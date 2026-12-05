@@ -6,7 +6,7 @@
 
 **Role:** Mechanical engineering junior | Electrical engineering minor · UIUC
 
-**Subtitle:** My focus is on the intersection of mechanical and electrical systems, especially control systems, sensors, and automation. At my startup, Koine Adaptive, I lead the design of [RAINIER V1](/projects/hand-crank-hybrid-drivetrain-rainier-v1), a hand crank hybrid drivetrain for adaptive trikes. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and design a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
+**Subtitle:** My focus is on the intersection of mechanical and electrical systems, especially control systems, sensors, and automation. At my startup, Koine Adaptive, I am designing a ==front suspension leading link== for a foldable adaptive E-trike prototype. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and design a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
 
 **Primary button:** See What I've Built
 
@@ -58,7 +58,7 @@ Engineering Intern · May 2026 – Aug 2026
 
 **Result:** Developed a new sand dispensing method that cut fuse fill time by 37% over 45 timed trials, and automated the fill with load cell feedback on an Arduino Opta PLC.
 
-**Tools:** Autodesk Inventor, 3D Printing, Arduino Opta PLC, Load Cell, FEA
+**Tools:** Autodesk Inventor, Arduino Opta PLC, Load Cell, FEA
 
 1. **Problem.** Many electrical fuses are filled with sand. When a fuse opens, the sand absorbs the heat of the arc and helps put it out, so how evenly it packs affects how the fuse performs. The existing gravity fed process was slow, filled one fuse at a time, and needed a fixture change for every fuse type. My goal was a faster dispensing method that kept fill weight and compaction consistent.
    ![CMV sand fill machine](images/dispense-1-problem.jpg)
@@ -84,7 +84,7 @@ Engineering Intern · May 2026 – Aug 2026
 
 **Result:** Designed a 3D printed laser fixture for several fuse families, checked in FEA, and an Excel VBA tool that labels 100 engineering samples unattended.
 
-**Tools:** Excel VBA, Autodesk Inventor FEA, 3D Printing, PETG, Trotec Ruby
+**Tools:** Excel VBA, Autodesk Inventor, Trotec Ruby
 
 1. **Problem.** Every engineering sample needs a unique sample number and its ratings marked on it before testing. Labels were handwritten or typed into the laser software one at a time, small fuses were hard to mark consistently, and each fuse family needed its own laser fixture.
    ![One of the old laser fixtures, each made for one fuse family](images/label-1-old.jpg)
@@ -112,7 +112,7 @@ Engineering Intern · May 2026 – Aug 2026
 
 **Result:** Worked with lab technicians to design 3D printed test and X-ray fixtures that adjust without tools, cutting X-ray rail changeover from 60 s to 12 s.
 
-**Tools:** Autodesk Inventor, 3D Printing, 8020 Aluminum Extrusion, Snap Fit Design
+**Tools:** Autodesk Inventor, 8020 Aluminum Extrusion, Snap Fit Design
 
 1. **Problem.** In the Low Power Lab, fuses are tested for temperature rise under IEC and UL standards, mounted vertically for one and horizontally for the other, and then inspected by X-ray. Each existing fixture fit only one product. Technicians stacked blocks to set fuse height for UL tests, held cables with cable ties, and swapped X-ray rails with a bolt and nut in five steps, about 60 seconds each time.
    ![Blocks and cable ties in the old UL setup](images/lab-1-ul.jpg)
@@ -138,7 +138,7 @@ Manufacturing Intern · Seoul, May 2025 – Aug 2025
 
 **Result:** Built and tested 250+ hospital suction units to ISO 10079, wrote a Python pipeline for flow rate test data, and fixed oil backflow on an operating table with a printed support.
 
-**Tools:** Python, AutoCAD, 3D Printing, Pressure Transmitters, DAQ
+**Tools:** AutoCAD, Python, Pressure Transmitters, DAQ
 
 1. **Problem.** Almost every step on the line was manual. Units were assembled and wired by hand and used mechanical gauges, which could be assembled wrong and could only be read by eye. Test results were written on paper and varied from unit to unit.
 2. **Build.** I assembled the housings and electronics for 250+ hospital suction units, wiring the control boards and mounting brackets by hand.
@@ -158,7 +158,7 @@ In progress
 
 **Result:** Leading a modular series hybrid hand crank drivetrain for adaptive trikes, with a 48V bus, VESC field oriented control, and CAN. Generator bench testing in progress.
 
-**Tools:** VESC (FOC Motor Control), CAN Bus, 48V Battery and BMS, Mid Drive Motor, Generator Test Bench
+**Tools:** VESC (FOC Motor Control), CAN, 48V Battery and BMS, Mid Drive Motor, Generator Test Bench
 
 1. **Problem.** Trails demand more sustained arm power than many adaptive riders can give. A chain driven hand cycle ties the cranks mechanically to the wheel, so the chain line, not the rider's body, decides where the cranks sit. Electric assist conversions already exist, but they keep that mechanical link, and many take the rider out of the effort. I interviewed leaders at 15+ adaptive recreation programs across the US about how they choose, fund, and use adaptive bikes.
 2. **Thinking.** The goal is to remove the mechanical link entirely and make the drivetrain modular, so it can be fitted to each rider. That points to a series hybrid. The hand cranks turn a generator, a converter feeds controlled current onto a 48V bus shared with the battery, and a VESC running field oriented control drives a mid drive motor. A thumb throttle sets wheel torque, so the rider still works the cranks, but the cranks can sit wherever suits the rider's body.
@@ -204,7 +204,7 @@ Project Lead · May 2026 – Present
 
 **Result:** Leading a shock travel logger for all four corners with linear potentiometers, an ESP32-S3, and a 12 bit ADC at 500 Hz, so damper settings come from data instead of driver feel.
 
-**Tools:** Linear Potentiometers, ESP32-S3, MCP3208, CAN, C, Python, 3D Printing
+**Tools:** Linear Potentiometers, ESP32-S3, MCP3208, CAN, C, Python
 
 1. **Problem.** The car runs AFCO shocks with 8 in of stroke, and damper settings have mostly been chosen by driver feel. The goal is a competition setting for all four corners that keeps the shocks from bottoming out and is backed by logged data. That requires shock travel at every corner, measured on a car that jumps and lands.
    ![One of the AFCO shocks on the car](images/baja-1-problem.jpg)
@@ -228,7 +228,7 @@ Project Lead · Dec 2024 – Apr 2025
 
 **Result:** Led a team of 10 to build a wearable real time translator on a Raspberry Pi and cut its latency by 24%. 1st Place, Visionary Impact, among 200+ exhibits.
 
-**Tools:** Raspberry Pi 4, Python, Google Cloud APIs, Streamlit, TFT Display, 3D Printing
+**Tools:** Raspberry Pi 4, Python, Google Cloud APIs, Streamlit, TFT Display
 
 1. **Problem.** When my family moved to Canada, my mother struggled with English. Translating on a phone meant taking it out in the middle of a conversation, which interrupted the flow, could feel impolite, and was slow. The objective was a light, wearable translator that reduces translation delay and is comfortable to wear.
 2. **Thinking.** A mask keeps both hands free. An acoustic chamber inside it muffles the wearer's own voice, so the listener hears mainly the translation, and a front display shows captions. I chose a Raspberry Pi over a microcontroller because it has Wi-Fi built in, and Google Cloud for its wide language support.
@@ -294,7 +294,7 @@ As a freshman with no CAD, welding, or soldering experience, I led a team of ten
 
 I still remember the rush when the mask spoke its first translation on that borrowed board.
 
-> I can do this, and we can do this.
+> There is nothing impossible as a team.
 
 ### Now I try to give others that moment
 
@@ -312,7 +312,7 @@ Trade shows, events, and the conversations that shaped how I think about enginee
 
 **Headline:** Have a mechanism that needs a sensor and a control loop?
 
-I'm looking for an internship or co-op for Fall 2026, Spring 2027, or Summer 2027 in controls, embedded systems, mechatronics, or quality engineering. If something here connects to what your team is working on, I'd like to hear about it.
+I'm looking for an internship or co-op for Summer or Fall 2027 in controls, embedded systems, mechatronics, or quality engineering. If something here connects to what your team is working on, I'd like to hear about it.
 
 **Primary button:** Explore My Projects
 

@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project/ProjectCard";
-import { getCopy, getProjects } from "@/lib/copy";
+import { getCopy, getProjects, type NumberedProject } from "@/lib/copy";
+
+/** Splits the internship list by company; other groups stay as one list. */
+function companies(items: NumberedProject[], group: string) {
+  if (!/intern/i.test(group)) return [{ name: null, items }];
+  const names = Array.from(new Set(items.map((item) => item.org ?? "")));
+  return names.map((name) => ({
+    name: name.replace(/ Corporation$/, "") || null,
+    items: items.filter((item) => (item.org ?? "") === name),
+  }));
+}
 
 export function Projects() {
   const { work } = getCopy();
@@ -17,23 +27,31 @@ export function Projects() {
           {work.groups.map((group) => (
             <div key={group.title}>
               <p className="type-label mb-3 text-dim">{group.title}</p>
-              <ul className="space-y-1.5">
-                {projects
-                  .filter((project) => project.group === group.title)
-                  .map((project) => (
-                    <li key={project.id}>
-                      <Link
-                        href={`#${project.id}`}
-                        className="group flex gap-3 text-[14px] leading-snug text-muted transition-colors hover:text-ink"
-                      >
-                        <span className="w-5 shrink-0 pt-px font-mono text-[11px] text-dim group-hover:text-accent">
-                          {String(project.number).padStart(2, "0")}
-                        </span>
-                        <span>{project.title}</span>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
+              {/* Internships list each company once, with its projects under it. */}
+              {companies(projects.filter((project) => project.group === group.title), group.title).map(
+                (company) => (
+                  <div key={company.name ?? "all"} className="mb-4 last:mb-0">
+                    {company.name ? (
+                      <p className="mb-1.5 font-serif text-[15px] text-ink">{company.name}</p>
+                    ) : null}
+                    <ul className="space-y-1.5">
+                      {company.items.map((project) => (
+                        <li key={project.id}>
+                          <Link
+                            href={`#${project.id}`}
+                            className="group flex gap-3 text-[14px] leading-snug text-muted transition-colors hover:text-ink"
+                          >
+                            <span className="w-5 shrink-0 pt-px font-mono text-[11px] text-dim group-hover:text-accent">
+                              {String(project.number).padStart(2, "0")}
+                            </span>
+                            <span>{project.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+              )}
             </div>
           ))}
         </nav>

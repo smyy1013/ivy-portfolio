@@ -94,7 +94,7 @@ export function TopNav({ name, role, sections, resume }: TopNavProps) {
       <div className="px-gutter sm:px-gutter-lg">
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-6">
         <Link href={home ? "#top" : "/"} className="flex min-w-0 items-baseline gap-3">
-          <span className="text-[15px] font-medium tracking-[-0.01em] text-ink">{name}</span>
+          <span className="font-serif text-[17px] text-ink">{name}</span>
           <span className="type-label hidden text-[10px] text-dim sm:inline">{role}</span>
         </Link>
 
