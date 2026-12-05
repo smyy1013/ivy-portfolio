@@ -23,7 +23,15 @@ function Org({ org, meta }: { org: string | null; meta?: string }) {
       <p className="font-serif text-[1.15rem] leading-snug text-ink">
         {org ? org.replace(/ Corporation$/, "") : "Independent"}
       </p>
-      {meta ? <p className="mt-1 text-[12px] leading-relaxed text-dim">{meta}</p> : null}
+      {meta ? (
+        <p className="mt-1 text-[12px] leading-relaxed text-dim">
+          {meta.split(" · ").map((part, i) => (
+            <span key={i} className="block">
+              {part}
+            </span>
+          ))}
+        </p>
+      ) : null}
     </div>
   );
 }
