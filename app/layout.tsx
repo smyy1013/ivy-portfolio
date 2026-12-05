@@ -55,7 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     title: group,
     items: projects
       .filter((project) => project.group === group)
-      .map((project) => ({ id: project.id, label: project.title })),
+      .map((project) => ({
+        id: project.id,
+        label: project.title,
+        number: String(project.number).padStart(2, "0"),
+      })),
   }));
 
   return (

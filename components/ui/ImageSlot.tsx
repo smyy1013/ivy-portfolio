@@ -40,7 +40,7 @@ export function ImageSlot({
   return (
     <div
       style={style}
-      className={cn("relative overflow-hidden rounded-md border border-line bg-panel", className)}
+      className={cn("relative overflow-hidden border border-line bg-panel", className)}
     >
       {url ? (
         <Image

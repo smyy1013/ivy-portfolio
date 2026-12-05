@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "./ThemeToggle";
 
-type Item = { id: string; label: string };
+type Item = { id: string; label: string; number?: string };
 
 type SidebarProps = {
   name: string;
@@ -65,13 +65,21 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
         onClick={() => setOpen(false)}
         aria-current={isActive(item.id) ? "true" : undefined}
         className={cn(
-          "-ml-3 block border-l-2 py-1.5 pl-[10px] text-[13.5px] leading-snug transition-colors",
-          isActive(item.id)
-            ? "border-accent font-semibold text-accent"
-            : "border-transparent text-muted hover:text-ink",
+          "group flex gap-3 py-1.5 text-[13.5px] leading-snug transition-colors",
+          isActive(item.id) ? "font-semibold text-ink" : "text-muted hover:text-ink",
         )}
       >
-        {item.label}
+        {item.number ? (
+          <span
+            className={cn(
+              "w-5 shrink-0 pt-px font-mono text-[11px]",
+              isActive(item.id) ? "text-accent" : "text-dim group-hover:text-accent",
+            )}
+          >
+            {item.number}
+          </span>
+        ) : null}
+        <span>{item.label}</span>
       </Link>
     </li>
   );
@@ -106,8 +114,8 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
 
   const brand = (
     <Link href={home ? "#top" : "/"} className="block">
-      <span className="block font-serif text-[1.35rem] leading-tight text-ink">{name}</span>
-      <span className="type-label mt-1 block whitespace-nowrap text-[10px] text-dim">{role}</span>
+      <span className="block text-[1.05rem] font-black uppercase leading-tight tracking-[-0.01em] text-ink">{name}</span>
+      <span className="type-label mt-1.5 block whitespace-nowrap text-[10px] text-accent">{role}</span>
     </Link>
   );
 
@@ -134,7 +142,7 @@ export function Sidebar({ name, role, groups, extra, email, linkedin, resume }: 
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
-            className="grid size-9 place-items-center rounded-md text-ink transition-colors hover:bg-panel"
+            className="grid size-9 place-items-center text-ink transition-colors hover:bg-panel"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
               {open ? (

@@ -18,7 +18,7 @@ export function HowIWork() {
                   alt={story.image.alt}
                   ratio="16 / 10"
                   sizes="(min-width: 1024px) 480px, 100vw"
-                  className="mb-7 rounded-md"
+                  className="mb-7"
                 />
               ) : null}
               <h3 className="type-heading mb-4 text-ink">{story.title}</h3>
@@ -26,7 +26,7 @@ export function HowIWork() {
                 paragraph.quote ? (
                   <p
                     key={paragraph.text}
-                    className="mb-4 border-l-2 border-ink pl-4 font-serif text-lg italic text-ink"
+                    className="mb-4 border-l-2 border-accent pl-4 text-lg font-semibold text-ink"
                   >
                     <RichText text={paragraph.text} />
                   </p>

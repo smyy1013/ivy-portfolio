@@ -24,7 +24,11 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
       className="grid gap-10 border-t border-line py-16 first:border-t-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-14 xl:py-20"
     >
       <div className="min-w-0">
-        <p className="type-label text-accent">{projectLabel(project)}</p>
+        <p className="type-label flex items-center gap-3 text-dim">
+          <span className="text-accent">{String(project.number).padStart(2, "0")}</span>
+          <span className="h-px w-6 bg-line" aria-hidden />
+          {projectLabel(project)}
+        </p>
         <h3 className="type-card mt-3 text-ink">{project.title}</h3>
         <p className="type-meta mt-2 text-dim">{project.meta}</p>
 
@@ -37,7 +41,7 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
             {project.tools.map((tool) => (
               <li
                 key={tool}
-                className="rounded-full border border-line px-2.5 py-0.5 text-[12px] text-muted"
+                className="border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
               >
                 {tool}
               </li>
@@ -73,8 +77,8 @@ export function ProjectCard({ project }: { project: NumberedProject }) {
               sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
               className={
                 index === 0 && pictures.length !== 2
-                  ? "col-span-2 rounded-md transition-opacity hover:opacity-90"
-                  : "rounded-md transition-opacity hover:opacity-90"
+                  ? "col-span-2 transition-opacity hover:opacity-90"
+                  : "transition-opacity hover:opacity-90"
               }
             />
           ))}

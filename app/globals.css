@@ -80,51 +80,54 @@
 
 /* ==========================================================================
    TYPE SCALE
-   Serif carries names and titles; sans carries reading text and small labels.
+   Heavy sans carries names and titles; mono carries small technical labels.
    ========================================================================== */
 
-/* Section titles: "What I Build" */
+/* Section titles: "HOW I WORK" */
 @utility type-display {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.05;
   letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 /* Hero name */
 @utility type-hero {
-  font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 1.8rem + 4.5vw, 5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 1.6rem + 6vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
 /* Project page title, contact headline */
 @utility type-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
   letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 /* Story titles */
 @utility type-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
-  font-weight: 400;
-  line-height: 1.25;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 /* Project titles on the home page */
 @utility type-card {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
 @utility type-body {
@@ -141,10 +144,10 @@
 
 /* Small spaced capitals: "INTERNSHIPS", "MECHANICAL ENGINEERING @ UIUC" */
 @utility type-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -156,7 +159,7 @@
 }
 
 @utility type-hud {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
