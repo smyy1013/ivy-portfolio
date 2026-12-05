@@ -1,52 +1,53 @@
-import { BracketFrame, Button, ContactMenu, RichText } from "@/components/ui";
+import { RichText } from "@/components/ui";
 import { site } from "@/content/site";
 import { getCopy } from "@/lib/copy";
 
 export function Contact() {
   const { contact } = getCopy();
+  const linkedinLabel = site.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const row = "group flex items-baseline justify-between gap-6 border-t border-line py-4 transition-colors";
 
   return (
     <section
       id="contact"
       aria-label={contact.title}
-      className="relative z-[5] border-t border-line px-gutter py-20 sm:px-gutter-lg lg:pb-[140px] lg:pt-[120px]"
+      className="border-t border-line px-gutter pb-12 pt-20 sm:px-gutter-lg lg:pt-section"
     >
-      <BracketFrame className="mx-auto max-w-frame px-6 py-14 text-center sm:px-[60px] sm:py-20">
-        <h2 className="type-title mb-8">{contact.headline}</h2>
-        {contact.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="type-mono-body mx-auto mb-12 max-w-[640px] text-muted">
-            <RichText text={paragraph} />
-          </p>
-        ))}
-        <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href="#work" className="justify-center sm:justify-start">
-            {contact.primary}
-          </Button>
-          <ContactMenu
-            label={contact.secondary}
-            email={site.email}
-            linkedin={site.linkedin}
-            className="justify-center sm:justify-start"
-          />
-        </div>
-      </BracketFrame>
+      <div className="mx-auto max-w-content">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <p className="type-label text-dim">Contact</p>
+            <h2 className="type-title mt-4 text-ink">{contact.headline}</h2>
+            {contact.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-6 max-w-[56ch] text-[15px] leading-[1.8] text-muted">
+                <RichText text={paragraph} />
+              </p>
+            ))}
+          </div>
 
-      <footer className="type-hud mx-auto mt-10 flex max-w-frame flex-col items-center justify-between gap-3 tracking-normal text-dim sm:flex-row">
-        <span>{site.name}</span>
-        <span className="flex gap-6">
-          <a href={`mailto:${site.email}`} className="normal-case transition-colors hover:text-accent">
-            {site.email}
+          <div className="self-end border-b border-line">
+            <a href={`mailto:${site.email}`} className={row}>
+              <span className="type-label text-dim">Email</span>
+              <span className="text-ink group-hover:underline">{site.email}</span>
+            </a>
+            <a href={site.linkedin} target="_blank" rel="noreferrer" className={row}>
+              <span className="type-label text-dim">LinkedIn</span>
+              <span className="text-ink group-hover:underline">{linkedinLabel}</span>
+            </a>
+            <a href={site.resumeHref} target="_blank" rel="noreferrer" className={row}>
+              <span className="type-label text-dim">Resume</span>
+              <span className="text-ink group-hover:underline">PDF &darr;</span>
+            </a>
+          </div>
+        </div>
+
+        <footer className="type-label mt-24 flex items-center justify-between gap-4 text-dim">
+          <span>&copy; 2026 {site.name}</span>
+          <a href="#top" className="transition-colors hover:text-ink">
+            Back to top &uarr;
           </a>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-accent"
-          >
-            LinkedIn
-          </a>
-        </span>
-      </footer>
+        </footer>
+      </div>
     </section>
   );
 }

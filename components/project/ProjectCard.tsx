@@ -1,70 +1,85 @@
 import Link from "next/link";
 import { ImageSlot, RichText } from "@/components/ui";
-import { site } from "@/content/site";
 import { projectHref, projectLabel, type NumberedProject } from "@/lib/copy";
 import { resolveImage } from "@/lib/images";
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** Photos only: diagrams and charts need the full project page to be readable. */
+const isPhoto = (src: string) => /\.(jpe?g|webp|avif)(\?|$)/i.test(resolveImage(src) ?? "");
 
-function KindTag({ label }: { label: string }) {
-  return (
-    <span className="mb-2.5 inline-block rounded-sm border border-line px-2 py-1 font-mono text-[10px] uppercase leading-snug tracking-[0.1em] text-accent">
-      {label}
-    </span>
-  );
-}
-
-/** Home-page card: the outcome at a glance, linking to the project's own page. */
+/**
+ * One project on the home page: text on the left, a few photos on the right,
+ * and a link to the full write-up on the project's own page.
+ */
 export function ProjectCard({ project }: { project: NumberedProject }) {
-  const showCover = Boolean(
-    project.cover && (resolveImage(project.cover.src) || site.showEmptySlots),
-  );
-
-  const kind = projectLabel(project);
+  const cover = project.cover && resolveImage(project.cover.src) ? project.cover : null;
+  const extras = project.stages
+    .flatMap((stage) => stage.images)
+    .filter((image) => image.src !== cover?.src && isPhoto(image.src))
+    .slice(0, cover ? 2 : 3);
+  const pictures = [...(cover ? [cover] : []), ...extras];
 
   return (
-    <Link
+    <article
       id={project.id}
-      href={projectHref(project)}
-      className="project-summary group scroll-mt-6 border-b border-line transition-colors hover:bg-panel"
-      data-cover={showCover}
+      className="grid gap-10 border-t border-line py-16 first:border-t-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-14 xl:py-20"
     >
-      <span
-        data-area="index"
-        className="pt-1 font-mono text-xs text-dim transition-colors group-hover:text-accent"
-      >
-        {pad(project.number)}
-      </span>
-
-      {showCover && project.cover ? (
-        <div data-area="cover">
-          <ImageSlot
-            src={project.cover.src}
-            alt={project.cover.alt}
-            ratio="16 / 10"
-            sizes="(min-width: 1280px) 320px, (min-width: 768px) 240px, 100vw"
-          />
-        </div>
-      ) : null}
-
-      <div data-area="text" className="min-w-0">
-        <div>
-          <KindTag label={kind} />
-        </div>
-        <h4 className="type-card transition-colors group-hover:text-accent">{project.title}</h4>
+      <div className="min-w-0">
+        <p className="type-label text-dim">{projectLabel(project)}</p>
+        <h3 className="type-card mt-3 text-ink">{project.title}</h3>
         <p className="type-meta mt-2 text-dim">{project.meta}</p>
-        <p className="mt-4 max-w-[70ch] text-[15px] leading-relaxed text-muted">
+
+        <p className="mt-6 max-w-[60ch] text-[15.5px] leading-[1.8] text-muted">
           <RichText text={project.result} />
         </p>
+
+        {project.tools.length > 0 ? (
+          <ul className="mt-6 flex max-w-[60ch] flex-wrap gap-1.5">
+            {project.tools.map((tool) => (
+              <li
+                key={tool}
+                className="rounded-full border border-line px-2.5 py-0.5 text-[12px] text-muted"
+              >
+                {tool}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <Link
+          href={projectHref(project)}
+          className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink"
+        >
+          <span className="underline decoration-line decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-ink">
+            Read the full process
+          </span>
+          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+            &rarr;
+          </span>
+        </Link>
       </div>
 
-      <span
-        data-area="toggle"
-        aria-hidden
-        className="text-center text-lg leading-none text-dim transition-colors group-hover:text-accent"
-      >
-        &rarr;
-      </span>
-    </Link>
+      {pictures.length > 0 ? (
+        <Link
+          href={projectHref(project)}
+          aria-label={`${project.title}: open the full project`}
+          className="grid min-w-0 grid-cols-2 gap-3 self-start"
+        >
+          {pictures.map((picture, index) => (
+            <ImageSlot
+              key={picture.src}
+              src={picture.src}
+              alt={picture.alt}
+              ratio={index === 0 && pictures.length !== 2 ? "16 / 10" : "4 / 3"}
+              sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
+              className={
+                index === 0 && pictures.length !== 2
+                  ? "col-span-2 rounded-md transition-opacity hover:opacity-90"
+                  : "rounded-md transition-opacity hover:opacity-90"
+              }
+            />
+          ))}
+        </Link>
+      ) : null}
+    </article>
   );
 }

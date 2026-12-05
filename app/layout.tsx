@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { site } from "@/content/site";
+import { getCopy, getProjects } from "@/lib/copy";
 import "./globals.css";
 
 // Brand font. One variable file covers every weight, in Latin and Korean.
@@ -36,15 +38,49 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111112" },
+  ],
 };
 
+// Runs before the page paints, so a saved or system dark preference never
+// flashes white first.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const { how } = getCopy();
+  const projects = getProjects();
+  const groups = Array.from(new Set(projects.map((project) => project.group))).map((group) => ({
+    title: group,
+    items: projects
+      .filter((project) => project.group === group)
+      .map((project) => ({ id: project.id, label: project.title })),
+  }));
+
   return (
-    <html lang="en" className={`${pretendard.variable} ${jetbrains.variable}`}>
-      <body className="flex min-h-svh flex-col">
-        {children}
+    <html
+      lang="en"
+      className={`${pretendard.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-svh">
+        <Sidebar
+          name={site.name}
+          role="Mech E · EE Minor @ UIUC"
+          groups={groups}
+          extra={[
+            { id: "how", label: how.title },
+            { id: "contact", label: "Contact" },
+          ]}
+          email={site.email}
+          linkedin={site.linkedin}
+          resume={site.resumeHref}
+        />
+        <div className="lg:pl-sidebar">{children}</div>
       </body>
     </html>
   );

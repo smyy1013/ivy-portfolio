@@ -1,41 +1,70 @@
 @import "tailwindcss";
 
+/* Dark mode follows a "dark" class on <html>, set by the theme toggle
+   (and before first paint by the script in app/layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================================
    DESIGN TOKENS
-   Everything visual in the site resolves to a token defined here.
-   Change a brand color or a font once, and the whole site follows.
+   Every color resolves to a CSS variable below, so the light and dark themes
+   only swap variable values. Change a color once and the whole site follows.
    ========================================================================== */
 
 @theme inline {
-  /* Fonts are loaded in app/layout.tsx and exposed as CSS variables. */
   --font-sans: var(--font-pretendard), "Pretendard Variable", Pretendard,
     -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-warning: var(--warning);
+  --color-line: var(--line);
+  --color-grid: var(--grid);
+}
+
+:root {
+  --bg: #ffffff; /* page */
+  --panel: #f7f7f5; /* sidebar, image backgrounds */
+  --ink: #161616; /* headings, strong text */
+  --muted: #4a4a4a; /* reading text */
+  --dim: #8a8a8a; /* labels, meta lines */
+  --accent: #2f5fd0; /* links and the one highlight */
+  --warning: #d9480f; /* unfinished copy */
+  --line: rgb(0 0 0 / 0.09); /* hairlines */
+  --grid: rgb(0 0 0 / 0.03);
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #111112;
+  --panel: #18181a;
+  --ink: #ededed;
+  --muted: #b3b3b3;
+  --dim: #7c7c7c;
+  --accent: #8fb0ff;
+  --warning: #ff8a4c;
+  --line: rgb(255 255 255 / 0.09);
+  --grid: rgb(255 255 255 / 0.03);
+  color-scheme: dark;
 }
 
 @theme {
-  /* --- Brand colors ------------------------------------------------------ */
-  --color-bg: #050505; /* page background */
-  --color-panel: #0d0d0f; /* cards, frames, image slots */
-  --color-ink: #ffffff; /* headings and primary text */
-  --color-muted: #8f8f8f; /* paragraph text (AA contrast on bg) */
-  --color-dim: #707070; /* outlines, inactive marks, quiet HUD text */
-  --color-accent: #00f5ff; /* signal cyan: the one brand accent */
-  --color-warning: #ff3e00; /* live tag, hover state, unfinished copy */
-  --color-line: rgb(255 255 255 / 0.07); /* borders and dividers */
-  --color-grid: rgb(255 255 255 / 0.03); /* background grid */
+  --spacing-gutter: 1.25rem;
+  --spacing-gutter-lg: 3rem;
+  --spacing-section: 6rem;
+  --spacing-sidebar: 16.5rem;
+  --container-frame: 62.5rem;
+  --container-content: 68rem;
 
-  /* --- Layout ------------------------------------------------------------ */
-  --spacing-gutter: 1.25rem; /* page side padding, mobile */
-  --spacing-gutter-lg: 2.5rem; /* page side padding, desktop (40px) */
-  --spacing-section: 6.25rem; /* vertical section padding (100px) */
-  --container-frame: 62.5rem; /* contact frame (1000px) */
-
-  /* --- Motion ------------------------------------------------------------ */
   --animate-pulse-live: pulse-live 2s infinite;
-
   @keyframes pulse-live {
     0%,
     100% {
@@ -49,101 +78,88 @@
 
 /* ==========================================================================
    TYPE SCALE
-   Sans (Pretendard) carries headings and reading text.
-   Mono (JetBrains Mono) carries labels, metadata, and HUD readouts.
+   Serif carries names and titles; sans carries reading text and small labels.
    ========================================================================== */
 
 /* Section titles: "What I Build" */
 @utility type-display {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 1.3rem + 3.2vw, 3.25rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-/* Hero name: "IVY YOON". Sized from the width of its column (cqi), so it
-   fills the column on one line whether that is 260px or 400px wide. */
+/* Hero name */
 @utility type-hero {
-  font-family: var(--font-sans);
-  font-size: clamp(2.5rem, 16cqi, 5rem);
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 1.8rem + 4.5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
-/* Contact headline */
+/* Project page title, contact headline */
 @utility type-title {
-  font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
-/* Story titles in How I Work */
-@utility type-heading {
-  font-family: var(--font-sans);
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-/* Project card titles */
-@utility type-card {
-  font-family: var(--font-sans);
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
-  font-weight: 900;
-  line-height: 1.1;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
 }
 
-/* Reading text in sans */
+/* Story titles */
+@utility type-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Project titles on the home page */
+@utility type-card {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
 @utility type-body {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
-/* Reading text in mono: hero subtitle, stories, contact body */
-@utility type-mono-body {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
 
-/* Group headers: "STUDENT TEAMS" */
+@utility type-mono-body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+/* Small spaced capitals: "INTERNSHIPS", "MECHANICAL ENGINEERING @ UIUC" */
 @utility type-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-/* Where and when: "LITTELFUSE, ENGINEERING INTERN · MAY TO AUG 2026" */
-@utility type-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Where and when: "Engineering Intern · May 2026 – Aug 2026" */
+@utility type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
-/* Smallest HUD readouts and kickers: "SEC.02 // PROJECT_ARCHIVE" */
 @utility type-hud {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Hollow lettering used for the second word of a title */
 @utility text-outline {
   color: inherit;
 }
@@ -165,9 +181,9 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* Korean text wraps at word boundaries instead of mid-word. */
     word-break: keep-all;
     overflow-wrap: anywhere;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   ::selection {
@@ -176,7 +192,7 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -187,12 +203,13 @@
     display: none;
   }
 
-  /* The crosshair replaces the system cursor only on devices with a mouse,
-     and only after the Cursor component has mounted. */
-  @media (hover: hover) and (pointer: fine) {
-    html.hud-cursor,
-    html.hud-cursor * {
-      cursor: none;
+  /* Sections land below the mobile top bar when jumped to. */
+  [id] {
+    scroll-margin-top: 4.5rem;
+  }
+  @media (min-width: 64rem) {
+    [id] {
+      scroll-margin-top: 2rem;
     }
   }
 
@@ -210,60 +227,7 @@
   }
 }
 
-/* ==========================================================================
-   COMPONENT LAYOUTS
-   Grid layouts that are easier to read as named areas than as utilities.
-   ========================================================================== */
-
 @layer components {
-  /* Project card header: index, cover picture, text, toggle. */
-  .project-summary {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "index toggle"
-      "cover cover"
-      "text  text";
-    gap: 1rem 1.5rem;
-    align-items: start;
-    padding: 1.5rem 0.75rem;
-  }
-  .project-summary[data-cover="false"] {
-    grid-template-areas:
-      "index toggle"
-      "text  text";
-  }
-  .project-summary > [data-area="index"] {
-    grid-area: index;
-  }
-  .project-summary > [data-area="cover"] {
-    grid-area: cover;
-  }
-  .project-summary > [data-area="text"] {
-    grid-area: text;
-  }
-  .project-summary > [data-area="toggle"] {
-    grid-area: toggle;
-  }
-
-  @media (min-width: 48rem) {
-    .project-summary {
-      grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr) 2.5rem;
-      grid-template-areas: "index cover text toggle";
-      padding: 1.75rem 1.5rem;
-    }
-    .project-summary[data-cover="false"] {
-      grid-template-columns: 3rem minmax(0, 1fr) 2.5rem;
-      grid-template-areas: "index text toggle";
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .project-summary {
-      grid-template-columns: 3.5rem minmax(0, 20rem) minmax(0, 1fr) 2.5rem;
-    }
-  }
-
   /* Unfinished copy such as "[term and year]" stays visible until it is filled in. */
   .todo {
     background: transparent;

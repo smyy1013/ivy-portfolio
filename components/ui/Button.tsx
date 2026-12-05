@@ -7,7 +7,7 @@ type Variant = "primary" | "secondary";
 export function buttonClass(variant: Variant = "primary", className?: string) {
   return cn(
     "inline-flex h-11 items-center rounded-md border px-5 text-sm font-semibold no-underline transition-colors",
-    variant === "primary" && "border-accent bg-accent text-white hover:bg-ink hover:border-ink",
+    variant === "primary" && "border-ink bg-ink text-bg hover:opacity-85",
     variant === "secondary" && "border-line bg-transparent text-ink hover:border-ink",
     className,
   );
