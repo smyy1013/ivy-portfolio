@@ -269,7 +269,7 @@ export function projectLabel(project: { group: string; org: string | null }) {
         ? "Student Team"
         : project.group;
   // Internships are already grouped under one heading, so their cards name the company only.
-  if ((kind === "Internship" || kind === "Startup") && project.org) return project.org;
+  if ((kind === "Internship" || kind === "Startup" || kind === "Student Team") && project.org) return project.org;
   return project.org ? `${kind} · ${project.org}` : kind;
 }
 

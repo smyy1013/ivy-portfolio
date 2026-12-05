@@ -17,11 +17,11 @@ function companies(items: NumberedProject[], group: string) {
 function Company({ org }: { org: string }) {
   const logo = site.logos[org];
   return (
-    <div className="mb-5 flex items-center gap-3 border-b border-line pb-3">
+    <div className="mb-1 flex items-center gap-2.5">
       {logo ? (
-        <Image src={logo} alt="" width={96} height={96} className="h-8 w-auto" unoptimized />
+        <Image src={logo} alt="" width={96} height={96} className="h-6 w-auto" unoptimized />
       ) : null}
-      <span className="font-serif text-[1.5rem] font-bold leading-none text-ink">{org.replace(/ Corporation$/, "")}</span>
+      <span className="text-[15px] font-semibold tracking-tight text-ink">{org.replace(/ Corporation$/, "")}</span>
     </div>
   );
 }
@@ -35,15 +35,15 @@ export function Projects() {
       <div className="mx-auto max-w-content space-y-10 border-t border-line pt-10">
         {work.groups.map((group) => (
           <div key={group.title}>
-            <h2 className="type-label mb-4 text-dim">{group.title}</h2>
-            <div className="space-y-12">
+            <h2 className="mb-5 font-serif text-[1.6rem] font-bold leading-tight text-ink">{group.title}</h2>
+            <div className="space-y-6">
               {companies(
                 projects.filter((project) => project.group === group.title),
                 group.title,
               ).map((company) => (
                 <div key={company.org ?? "all"}>
                   {company.org ? <Company org={company.org} /> : null}
-                  <div className="grid gap-x-6 gap-y-8 md:grid-cols-2">
+                  <div className="grid gap-x-10 md:grid-cols-2">
                     {company.items.map((project) => (
                       <ProjectCard key={project.id} project={project} showOrg={!company.org} />
                     ))}
