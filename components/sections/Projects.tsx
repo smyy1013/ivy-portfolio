@@ -17,11 +17,11 @@ function companies(items: NumberedProject[], group: string) {
 function Company({ org }: { org: string }) {
   const logo = site.logos[org];
   return (
-    <div className="mb-3 flex items-center gap-3">
+    <div className="mb-5 flex items-center gap-3 border-b border-line pb-3">
       {logo ? (
-        <Image src={logo} alt="" width={96} height={96} className="h-6 w-auto" unoptimized />
+        <Image src={logo} alt="" width={96} height={96} className="h-8 w-auto" unoptimized />
       ) : null}
-      <span className="font-serif text-[1.05rem] text-ink">{org.replace(/ Corporation$/, "")}</span>
+      <span className="font-serif text-[1.5rem] font-bold leading-none text-ink">{org.replace(/ Corporation$/, "")}</span>
     </div>
   );
 }
@@ -36,7 +36,7 @@ export function Projects() {
         {work.groups.map((group) => (
           <div key={group.title}>
             <h2 className="type-label mb-4 text-dim">{group.title}</h2>
-            <div className="space-y-6">
+            <div className="space-y-12">
               {companies(
                 projects.filter((project) => project.group === group.title),
                 group.title,
