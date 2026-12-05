@@ -25,7 +25,7 @@ export function ProjectCard({
     <article id={project.id} className="min-w-0">
       <Link
         href={projectHref(project)}
-        className="group flex h-full gap-4 border border-line p-3 transition-colors hover:border-accent/50 hover:bg-panel"
+        className="group flex h-full gap-5"
       >
         <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden bg-panel sm:w-32">
           {cover ? (

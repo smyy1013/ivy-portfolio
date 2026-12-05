@@ -27,7 +27,7 @@ export const site = {
    * Projects to leave off the site for now, by the address of their page.
    * Their write-ups stay in copy.md; remove an entry to bring one back.
    */
-  hiddenProjects: ["hand-crank-hybrid-drivetrain-rainier-v1"] as string[],
+  hiddenProjects: ["hand-crank-hybrid-drivetrain-rainier-v1", "follow-me-gym-robot"] as string[],
 
   /** Skills section, from the resume. Each group is one column block. */
   skills: [
