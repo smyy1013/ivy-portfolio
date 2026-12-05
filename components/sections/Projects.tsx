@@ -32,11 +32,11 @@ export function Projects() {
 
   return (
     <section id="work" aria-label={work.title} className="px-gutter pb-20 sm:px-gutter-lg">
-      <div className="mx-auto max-w-content space-y-14 border-t border-line pt-14">
+      <div className="mx-auto max-w-content space-y-10 border-t border-line pt-10">
         {work.groups.map((group) => (
           <div key={group.title}>
-            <h2 className="type-label mb-5 text-dim">{group.title}</h2>
-            <div className="space-y-8">
+            <h2 className="type-label mb-4 text-dim">{group.title}</h2>
+            <div className="space-y-6">
               {companies(
                 projects.filter((project) => project.group === group.title),
                 group.title,

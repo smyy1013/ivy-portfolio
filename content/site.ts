@@ -41,6 +41,7 @@ export const site = {
   logos: {
     Littelfuse: "/images/logo-littelfuse.png",
     "Yuil Trading Corporation": "/images/logo-yuil.png",
+    "Koine Adaptive": "/images/logo-koine.png",
   } as Record<string, string>,
 
   /**
