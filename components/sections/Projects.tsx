@@ -18,7 +18,14 @@ function Org({ org, meta }: { org: string | null; meta?: string }) {
   return (
     <div className="mb-4 md:sticky md:top-24 md:mb-0 md:self-start">
       {logo ? (
-        <Image src={logo} alt="" width={96} height={96} className="mb-2 h-5 w-auto" unoptimized />
+        <Image
+          src={logo}
+          alt=""
+          width={96}
+          height={96}
+          className={org === "Koine Adaptive" ? "mb-2 h-5 w-auto dark:invert" : "mb-2 h-5 w-auto"}
+          unoptimized
+        />
       ) : null}
       <p className="text-[13px] font-semibold leading-snug text-ink">
         {org ? org.replace(/ Corporation$/, "") : "Independent"}
