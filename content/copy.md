@@ -49,7 +49,7 @@ Director of Special Projects
 
 ## Internships
 
-### Automatic sand dispenser
+### Automatic Sand Dispenser
 Engineering Intern · May 2026 – Aug 2026
 
 **Org:** Littelfuse
@@ -75,7 +75,7 @@ Engineering Intern · May 2026 – Aug 2026
    ![Control circuit: the load cell signal goes to the PLC, which runs the fill sequence](images/dispense-2-wiring.png)
 7. **Takeaway.** Faster filling did not come from more force. Learning that early shaped everything that followed, and the three month timeline taught me to define a scope I could actually finish.
 
-### Laser labeling automation
+### Laser Labeling Automation
 Engineering Intern · May 2026 – Aug 2026
 
 **Org:** Littelfuse
@@ -103,7 +103,7 @@ Engineering Intern · May 2026 – Aug 2026
    ![Sketch of how the fixture parts fit together](images/label-2-sketch.jpg)
 6. **Takeaway.** The most capable option is not always the right one. A tool the lab staff can maintain and extend after I leave was worth more than a more powerful script only I understood.
 
-### Lab and X-ray test fixtures
+### Lab and X-Ray Test Fixtures
 Engineering Intern · May 2026 – Aug 2026
 
 **Org:** Littelfuse
@@ -129,7 +129,7 @@ Engineering Intern · May 2026 – Aug 2026
    ![The quick release rail snapped onto the base](images/lab-5-release.jpg)
 6. **Takeaway.** The technicians who used the fixtures every day shaped the final design more than any CAD review. Meeting them weekly kept the project moving and told me what to change next.
 
-### Hospital equipment manufacturing
+### Hospital Equipment Manufacturing
 Manufacturing Intern · Seoul, May 2025 – Aug 2025
 
 **Org:** Yuil Trading Corporation
@@ -151,7 +151,7 @@ Manufacturing Intern · Seoul, May 2025 – Aug 2025
 
 ## Research & Startup
 
-### Hand crank hybrid drivetrain (RAINIER V1)
+### Hand Crank Hybrid Drivetrain (RAINIER V1)
 In progress
 
 **Org:** Human Dynamics and Controls Lab + Koine Adaptive
@@ -169,7 +169,7 @@ In progress
 
 ## Student Teams
 
-### Wheel speed sensor
+### Wheel Speed Sensor
 Aug 2026 – Present
 
 **Org:** Eco Illini Supermileage
@@ -195,7 +195,7 @@ Aug 2026 – Present
    ![Sanding polyurethane foam with the body team](images/eco-5-sanding.jpg)
    ![Weighing epoxy resin and hardener](images/eco-5-epoxy.jpg)
 
-### Shock travel logger
+### Shock Travel Logger
 Project Lead · May 2026 – Present
 
 **Org:** Off-Road Illini Baja SAE
@@ -219,7 +219,7 @@ Project Lead · May 2026 – Present
 7. **Test.** Each sensor will be calibrated on the bench. The car will then run on a test track the team is building, where each section excites a known part of the histogram. A flat straight gives the baseline, a slalom and hard braking produce slow motion, and whoops, rocks, and a small jump produce fast hits and full travel. Each setting will be run three times by the same driver, with one adjustment changed at a time.
 8. **Result.** Results will come with logging and tuning on the car.
 
-### AI translation mask
+### AI Translation Mask
 Project Lead · Dec 2024 – Apr 2025
 
 **Org:** ASME
@@ -270,7 +270,7 @@ Footplate Design · Sep 2024 – Mar 2026
    ![Riding the trike on a gravel trail](images/trike-4-ride.jpg)
 6. **Takeaway.** A part that holds up in analysis can still fail the person using it. I learned to start from the rider's comfort and to choose a joint that locks by shape over one that relies on friction.
 
-### Follow me gym robot
+### Follow Me Gym Robot
 Built with classmates · Sep 2024 – Jul 2025
 
 **Result:** Built a four wheel robot with I2C motor control, wheel encoders, and 2D LiDAR obstacle avoidance, designed to follow its user with UWB.
@@ -286,7 +286,7 @@ Built with classmates · Sep 2024 – Jul 2025
 
 # How I Work
 
-### The night I learned we could do it
+### The Night I Learned We Could Do It
 
 ![The Raspberry Pi warning about low voltage the night before the exhibit](images/work-eoh-night.jpg)
 
@@ -296,7 +296,7 @@ I still remember the rush when the mask spoke its first translation on that borr
 
 > There is nothing impossible as a team.
 
-### Now I try to give others that moment
+### Now I Try to Give Others That Moment
 
 ![ASME Special Projects with our homecoming float](images/work-asme-float.jpg)
 

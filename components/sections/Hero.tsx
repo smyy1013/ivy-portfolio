@@ -24,19 +24,19 @@ export function Hero() {
       <div
         className={
           headshotUrl
-            ? "mx-auto grid w-full max-w-content items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-20"
+            ? "mx-auto grid w-full max-w-content items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,13rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:gap-20"
             : "mx-auto w-full max-w-content"
         }
       >
         {headshotUrl ? (
-          <div className="relative aspect-[4/5] w-full max-w-[11rem] overflow-hidden border border-line bg-panel md:order-2 md:max-w-none">
+          <div className="relative aspect-[4/5] w-full max-w-[9rem] overflow-hidden border border-line bg-panel md:order-2 md:max-w-none">
             {/* Zoomed toward the face, since the photo is a half-length portrait. */}
             <Image
               src={headshotUrl}
               alt="Ivy Somin Yoon"
               fill
               priority
-              sizes="(min-width: 1024px) 520px, (min-width: 768px) 420px, 260px"
+              sizes="(min-width: 1024px) 380px, (min-width: 768px) 310px, 210px"
               className="origin-[50%_28%] scale-[1.45] object-cover object-[50%_28%]"
             />
           </div>
