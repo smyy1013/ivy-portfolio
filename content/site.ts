@@ -29,6 +29,14 @@ export const site = {
    */
   hiddenProjects: ["hand-crank-hybrid-drivetrain-rainier-v1"] as string[],
 
+  /** Skills section, from the resume. Each group is one column block. */
+  skills: [
+    { title: "CAD & Simulation", items: ["NX", "PTC Creo", "Inventor", "SolidWorks", "Fusion 360", "AutoCAD", "ANSYS"] },
+    { title: "Programming", items: ["Python", "C/C++", "MATLAB", "Java", "JavaScript", "VBA"] },
+    { title: "Embedded & Electronics", items: ["PLC", "Arduino", "Raspberry Pi", "ESP32", "STM32", "ROS", "KiCAD"] },
+    { title: "Fabrication", items: ["CNC & Manual Machining", "TIG / ARC / MIG Welding", "Soldering", "3D Printing"] },
+  ],
+
   /** Company logos shown beside internship company names, keyed by the Org in copy.md. */
   logos: {
     Littelfuse: "/images/logo-littelfuse.png",

@@ -6,7 +6,7 @@
 
 **Role:** Mechanical engineering junior | Electrical engineering minor · UIUC
 
-**Subtitle:** I work where mechanical and electrical systems meet, especially in controls, sensors, and automation. At my startup, Koine Adaptive, I'm designing a ==front suspension leading link== for a foldable adaptive E-trike prototype. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and am designing a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
+**Subtitle:** I work where mechanical and electrical systems meet, especially in controls, sensors, and automation. At my startup, Koine Adaptive, I'm designing a [front suspension leading link](/projects/front-suspension-leading-link) for a foldable adaptive E-trike prototype. At Littelfuse, I automated [sand dispensing](/projects/automatic-sand-dispenser) and [laser labeling](/projects/laser-labeling-automation) and built [test fixtures that adjust without tools](/projects/lab-and-x-ray-test-fixtures). On campus, I lead the [shock travel logger](/projects/shock-travel-logger) for Off-Road Illini Baja and am designing a [wheel speed sensor](/projects/wheel-speed-sensor) for Eco Illini.
 
 **Primary button:** See What I've Built
 
@@ -150,6 +150,22 @@ Manufacturing Intern · Seoul, May 2025 – Aug 2025
 5. **Takeaway.** Cost mattered more than I expected. A better technology was not chosen just because it was better, so each time the real question was how to solve the problem more cheaply, more quickly, and more cleverly.
 
 ## Research & Startup
+
+### Front Suspension Leading Link
+Suspension Design · In progress
+
+**Org:** Koine Adaptive
+
+**Result:** Chose a leading link front and a shared fold and swingarm pivot at the rear for the foldable SELAH adaptive E-trike. They scored +13 and +8 in a weighted Pugh matrix and are sized for riders up to 250 lb.
+
+**Tools:** Pugh Matrix, Suspension Sizing, Load and Stability Checks, Cost Analysis
+
+1. **Problem.** SELAH is a foldable adaptive E-trike that gets full suspension front and rear. Its front track folds in and its rear frame folds under the main frame, so anything that crosses a fold line adds a hinge and a lock. The suspension also has to roll over 8 in obstacles, avoid bump steer, stay upright past 20° on side slopes, keep 8 in of ground clearance, fold in under two minutes, and fit riders up to 250 lb.
+2. **Thinking.** My rule was that the suspension moves with a part that already folds, or shares a fold hinge. I compared four front layouts (wishbone pods, leading link, strut kingpin, and trailing arm) and three rear layouts against conventional baselines, scoring each criterion from −2 to +2 and weighting it from 1 to 5 by priority.
+3. **Tradeoff.** The leading link scored +13. Its kingpin and tie rods stay fixed, so there is no bump steer, and it folds with each wheel, but its travel is likely limited to 75–100 mm. The strut kingpin (+10) is the backup if more travel is needed. At the rear, the shared pivot and an elastomer swingarm tied at +8, and I broke the tie on damping.
+4. **Build.** At the front, a short link pivots just below the fixed kingpin and carries the axle forward, with a mini air shock behind the kingpin. At the rear, the fold hinge is also the swingarm pivot, on the chainring axis, so chain length does not change with travel or folding. Because the shock pin is also the fold lock, I planned a captive pin and a backup retainer.
+5. **Test.** Hand calculations for a 250 lb rider give 90 mm of travel at the front and 130 mm at the rear. At 30% sag, the shocks need about 73 N/mm at the front and 111 N/mm at the rear. Side-slope tilt comes out at 22.8° against the 20° requirement, a margin of only about 3°. Under a 3 g bump, each rear pivot bearing sees 3.4 kN against a 3.61 kN rating, so I specified four bearings instead of two. The 10 mm fold pin has a safety factor of 12.
+6. **Next.** Next, I lay out the leading link and rear pivot in CAD before the December 11 CAD freeze and rerun the tilt check with real masses. I am leaning toward air shocks, since a volunteer can adjust them for each rider with a pump.
 
 ### Hand Crank Hybrid Drivetrain (RAINIER V1)
 In progress
